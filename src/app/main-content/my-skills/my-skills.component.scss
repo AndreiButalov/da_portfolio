@@ -1,186 +1,282 @@
+
 @import "./../../../styles.scss";
 
+/* ===== MY SKILLS SECTION ===== */
+
 .my_skills {
-  padding: 110px 100px 0;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 200px 0;
+    padding: 110px 100px 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 200px 0;
 
-  h1 {
-    font-family: "Syne";
-    font-weight: 800;
-    font-size: clamp(15px, 4vw, 78px);
-    line-height: clamp(24px, 6vw, 78px);
-    position: relative;
-    top: -35px;
-    background-color: #fffcf3;
-    display: inline-block;
-    z-index: 1;
-    padding: 0 10px;
+    h1 {
+        font-family: "Syne";
+        font-weight: 800;
+        font-size: clamp(15px, 4vw, 78px);
+        line-height: clamp(24px, 6vw, 78px);
+        position: relative;
+        top: -35px;
+        background-color: #fffcf3;
+        display: inline-block;
+        z-index: 1;
+        padding: 0 10px;
+        transition: color 0.35s ease, transform 0.35s ease;
 
-    &:hover {
-      color: #00bc8f;
+        &:hover {
+            color: #00bc8f;
+            transform: translateY(-4px);
+        }
     }
-  }
 }
+
+/* ===== CONTENT BORDER ===== */
 
 .my_skills_content {
-  max-width: 1440px;
-  box-sizing: border-box;
-  width: 100%;
-  border: 4px solid black;
+    max-width: 1440px;
+    box-sizing: border-box;
+    width: 100%;
+    border: 4px solid black;
+    transition: box-shadow 0.4s ease;
+
+    &:hover {
+        box-shadow: 8px 8px 0 #00bc8f;
+    }
 }
 
-.my_skills_icon {
-  display: flex;
-  flex-direction: column;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 19.2px;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  overflow: hidden;
-
-  img {
-    width: 70px;
-    padding: 0 10px;
-  }
-}
-
-.my_skills_icon:hover span {
-  color: #00bc8f;
-}
-
-.icon_animation {
-  width: 70px;
-  transition: transform 0.3s ease;
-}
-
-.icon_animation:hover {
-  animation: swing 0.5s ease-in-out forwards;
-}
-
-@keyframes swing {
-  0% {
-    transform: translateX(0);
-  }
-
-  25% {
-    transform: translateX(35px);
-  }
-
-  50% {
-    transform: translateX(-35px);
-  }
-
-  75% {
-    transform: translateX(20px);
-  }
-
-  100% {
-    transform: translateX(0);
-  }
-}
+/* ===== SKILL GRID ===== */
 
 .my_skills_all_icons {
-  padding: 60px 130px;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  grid-gap: 100px;
-  justify-items: center;
-  align-items: center;
+    padding: 60px 130px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-gap: 100px;
+    justify-items: center;
+    align-items: center;
 }
+
+/* ===== SINGLE SKILL ===== */
+
+.my_skills_icon {
+    display: flex;
+    flex-direction: column;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 19.2px;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    cursor: default;
+
+    opacity: 0;
+    animation: skillFadeIn 0.6s ease forwards;
+
+    img {
+        width: 70px;
+        padding: 0 10px;
+        transition:
+            transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+            filter 0.4s ease;
+    }
+
+    span {
+        transition:
+            color 0.3s ease,
+            transform 0.3s ease;
+    }
+
+    &:hover {
+        img {
+            transform: translateY(-8px) scale(1.15) rotate(5deg);
+            filter: drop-shadow(0 5px 5px rgba(0, 188, 143, 0.25));
+        }
+
+        span {
+            color: #00bc8f;
+            transform: translateY(-3px);
+        }
+    }
+}
+
+/* Staggered animation */
+
+.my_skills_icon:nth-child(1) { animation-delay: 0.05s; }
+.my_skills_icon:nth-child(2) { animation-delay: 0.10s; }
+.my_skills_icon:nth-child(3) { animation-delay: 0.15s; }
+.my_skills_icon:nth-child(4) { animation-delay: 0.20s; }
+.my_skills_icon:nth-child(5) { animation-delay: 0.25s; }
+.my_skills_icon:nth-child(6) { animation-delay: 0.30s; }
+.my_skills_icon:nth-child(7) { animation-delay: 0.35s; }
+.my_skills_icon:nth-child(8) { animation-delay: 0.40s; }
+.my_skills_icon:nth-child(9) { animation-delay: 0.45s; }
+.my_skills_icon:nth-child(10) { animation-delay: 0.50s; }
+
+/* ===== CONTACT ME ===== */
 
 .contact_me {
-  padding: 48px 0 120px 0;
-  display: flex;
-  justify-content: center;
-  align-items: end;
-  gap: 24px;
+    padding: 48px 0 120px;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 24px;
 
-  div {
-    overflow: hidden;
-  }
+    div {
+        overflow: hidden;
+    }
 
-  img {
-    width: 75px;
-    padding: 0 10px;
-  }
+    img {
+        width: 75px;
+        padding: 0 10px;
+        transition: transform 0.4s ease;
+    }
 
-  a {
-    text-decoration: none;
-    color: #00bc8f;
-  }
+    &:hover img {
+        transform: translateX(10px) rotate(-8deg);
+    }
+
+    span {
+        line-height: 1.6;
+    }
+
+    a {
+        position: relative;
+        display: inline-block;
+        text-decoration: none;
+        color: #00bc8f;
+        font-weight: 700;
+
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0;
+            height: 2px;
+            background-color: #00bc8f;
+            transition: width 0.3s ease;
+        }
+
+        &:hover::after {
+            width: 100%;
+        }
+    }
 }
 
-@media (max-width: 1200px) {
-  .my_skills {
-    h1 {
-      top: -42px;
-    }
-  }
+/* ===== KEYFRAMES ===== */
 
-  .my_skills_all_icons {
-    padding: 40px 20px;
-    grid-template-columns: repeat(3, 1fr);
-    grid-gap: 20px 25px;
-  }
+@keyframes skillFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 1200px) {
+
+    .my_skills {
+        h1 {
+            top: -42px;
+        }
+    }
+
+    .my_skills_all_icons {
+        padding: 40px 20px;
+        grid-template-columns: repeat(3, 1fr);
+        grid-gap: 40px 25px;
+    }
+
 }
 
 @media (max-width: 700px) {
-  .contact_me {
-    justify-content: space-around;
-    padding: 20px 10px;
-    gap: 10px;
 
-    span {
-      width: 40%;
-      font-size: 14px;
+    .contact_me {
+        justify-content: space-around;
+        padding: 20px 10px;
+        gap: 10px;
+
+        span {
+            width: 40%;
+            font-size: 14px;
+        }
     }
-  }
 
-  .arrow_section {
-    height: 220px;
+    .arrow_section {
+        height: 220px;
 
-    img {
-      height: 116px;
+        img {
+            height: 116px;
+        }
     }
-  }
 
-  .my_skills {
-    padding: 110px 40px;
-    h1 {
-      top: -22px;
+    .my_skills {
+        padding: 110px 40px;
+
+        h1 {
+            top: -22px;
+        }
     }
-  }
+
 }
 
 @media (max-width: 500px) {
-  .my_skills_icon {
-    font-size: 13px;
 
-    img {
-      width: 50px;
-    }
-  }
+    .my_skills_icon {
+        font-size: 13px;
 
-  .contact_me {
-    padding: 10px 0;
-    gap: 0;
-
-    img {
-      width: 50px;
+        img {
+            width: 50px;
+        }
     }
 
-    span {
-      font-size: 12px;
+    .my_skills_all_icons {
+        grid-gap: 35px 10px;
+        padding: 30px 10px;
     }
-  }
 
-  .my_skills {
-    padding: 110px 10px;
-  }
+    .contact_me {
+        padding: 10px 0;
+        gap: 0;
+
+        img {
+            width: 50px;
+        }
+
+        span {
+            font-size: 12px;
+        }
+    }
+
+    .my_skills {
+        padding: 110px 10px;
+    }
+
+}
+
+/* ===== ACCESSIBILITY ===== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .my_skills_icon {
+        animation: none;
+        opacity: 1;
+    }
+
+    .my_skills_icon,
+    .my_skills_icon img,
+    .my_skills_icon span,
+    .my_skills h1,
+    .my_skills_content,
+    .contact_me img,
+    .contact_me a::after {
+        transition: none;
+    }
+
 }

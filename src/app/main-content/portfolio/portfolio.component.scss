@@ -16,21 +16,24 @@
     align-items: center;
     flex-direction: column;
 
-
     h1 {
         font-family: "Syne";
         font-weight: 800;
         font-size: clamp(24px, 6vw, 78px);
         line-height: clamp(24px, 6vw, 78px);
+        position: relative;
+        display: inline-block;
+        transition: color 0.35s ease, transform 0.35s ease;
 
         &:hover {
             color: #00bc8f;
+            transform: translateY(-5px);
         }
     }
 }
 
 .portfolio_content_text {
-    margin: 35px 0 35px 0;
+    margin: 35px 0;
     text-align: center;
 
     h2 {
@@ -40,17 +43,34 @@
     }
 }
 
+// --------------------------------
+// Projektbeschreibung / Überschrift
+// --------------------------------
+
 .projekts_description {
     margin: 51px 0;
     font-weight: 700;
-    font-size: clamp(20px, 2vw, 32px);    
-    cursor: pointer;    
+    font-size: clamp(20px, 2vw, 32px);
+    cursor: pointer;
     text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 8px;
+
+    transition:
+        color 0.3s ease,
+        text-decoration-color 0.3s ease,
+        transform 0.3s ease;
 
     &:hover {
         color: #00bc8f;
+        text-decoration-color: #00bc8f;
+        transform: translateY(-3px);
     }
 }
+
+// --------------------------------
+// Projektbilder
+// --------------------------------
 
 .portfolio_projects {
     max-width: 1440px;
@@ -58,36 +78,53 @@
     height: 460px;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     width: 100%;
     position: relative;
 
-    img {
+    // Nur das eigentliche Projektbild
+    > img {
         -webkit-filter: grayscale(100%);
         filter: grayscale(100%);
         width: 620px;
         height: 393px;
         margin: 35px 0;
         z-index: 1;
+        object-fit: cover;
+
+        transition:
+            filter 0.6s ease,
+            transform 0.6s ease,
+            box-shadow 0.6s ease;
     }
 
-    &:hover img {
-        -webkit-filter: grayscale(0);
-        filter: grayscale(0);
+    &:hover > img {
+        -webkit-filter: grayscale(0%);
+        filter: grayscale(0%);
+        transform: scale(1.025);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
     }
 
-    &:hover span {
-        visibility: initial;
-
+    // Rahmen beim Hover
+    &:hover .image_border {
+        visibility: visible;
+        opacity: 1;
+        transform: translate(0, 0);
     }
 
-    &:hover span img {
-        animation-play-state: running;
-        transform: scale(1) rotate(-2deg);
+    // Pfeil-Animation beim Hover
+    &:hover .image_border img {
+        animation: grow-on-hover 0.25s forwards;
     }
 }
 
+// --------------------------------
+// Dekorativer Rahmen
+// --------------------------------
+
 .image_border {
     visibility: hidden;
+    opacity: 0;
     width: 620px;
     height: 393px;
     border: 4px solid black;
@@ -96,7 +133,12 @@
     align-items: center;
     top: 40px;
     z-index: 2;
-    margin: 10px 10px 0 10px;
+    margin: 10px 10px 0;
+    transform: translate(10px, 10px);
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
 
     img {
         position: absolute;
@@ -108,13 +150,20 @@
         animation: rotate-and-scale 0.25s forwards;
         animation-play-state: paused;
     }
+    &:hover img {
+        animation-play-state: running;
+        transform: scale(1) rotate(-2deg);
+    }
 }
 
-.image_border img:hover {
+.img:hover {
     animation-play-state: running;
     transform: scale(1) rotate(-2deg);
 }
 
+// --------------------------------
+// Icon-Animation
+// --------------------------------
 
 @keyframes grow-on-hover {
     0% {
@@ -130,6 +179,10 @@
     }
 }
 
+// --------------------------------
+// Projektbeschreibung
+// --------------------------------
+
 .projeckt_description {
     width: 40%;
     text-align: end;
@@ -137,7 +190,8 @@
     opacity: 0;
     visibility: hidden;
     transform: translateX(0);
-    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+
+    transition: opacity 0.5s ease-in-out;
 
     span {
         font-family: "Syne";
@@ -163,24 +217,97 @@
 
     p {
         font-size: 16px;
+        line-height: 1.6;
     }
 
     a {
         text-decoration: none;
         color: black;
     }
-
 }
+
+// --------------------------------
+// Buttons
+// --------------------------------
 
 .links_group {
     display: flex;
     justify-content: space-between;
+    gap: 15px;
+
+    a {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        min-width: 110px;
+        padding: 12px 25px;
+        border: 2px solid black;
+        border-radius: 4px;
+        font-weight: 600;
+        text-decoration: none;
+        color: black;
+        background-color: transparent;
+
+        transition:
+            background-color 0.35s ease,
+            border-color 0.35s ease,
+            transform 0.35s ease,
+            box-shadow 0.35s ease;
+
+        &:hover {
+            background-color: #00bc8f;
+            border-color: #00bc8f;
+            transform: translateY(-5px);
+            box-shadow: 4px 4px 0 black;
+        }
+
+        &:active {
+            transform: translateY(-1px);
+            box-shadow: 2px 2px 0 black;
+        }
+    }
 }
 
 .links_group_backend {
-    text-align: center !important; 
+    text-align: center !important;
     margin-top: 50px;
+
+    a {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        min-width: 110px;
+        padding: 12px 25px;
+        border: 2px solid black;
+        border-radius: 4px;
+        font-weight: 600;
+        text-decoration: none;
+        color: black;
+        background-color: transparent;
+
+        transition:
+            background-color 0.35s ease,
+            border-color 0.35s ease,
+            transform 0.35s ease,
+            box-shadow 0.35s ease;
+
+        &:hover {
+            background-color: #00bc8f;
+            border-color: #00bc8f;
+            transform: translateY(-5px);
+            box-shadow: 4px 4px 0 black;
+        }
+
+        &:active {
+            transform: translateY(-1px);
+            box-shadow: 2px 2px 0 black;
+        }
+    }
 }
+
+// --------------------------------
+// Ausrichtung der Projekte
+// --------------------------------
 
 .image_border.row-reverse {
     flex-direction: row-reverse;
@@ -188,6 +315,7 @@
 
 .image_border.left img {
     left: -40px;
+    right: auto;
 }
 
 .portfolio_projects.row-reverse {
@@ -197,6 +325,10 @@
 .projeckt_description.text-align-start {
     text-align: start;
 }
+
+// --------------------------------
+// Ursprüngliche Slide-Animationen
+// --------------------------------
 
 @keyframes slideInFromLeft {
     from {
@@ -222,17 +354,13 @@
     }
 }
 
-.projeckt_description {
-    transform: translateX(0);
-    opacity: 1;
-    transition: transform 1s ease-in-out, opacity 1s ease-in-out;
-}
+// Beschreibung beim Hover einblenden
 
 .portfolio_projects:hover .projeckt_description {
     visibility: visible;
     animation-duration: 0.25s;
     animation-timing-function: ease-in-out;
-
+    animation-fill-mode: forwards;
 }
 
 .portfolio_projects:not(.row-reverse):hover .projeckt_description {
@@ -243,16 +371,25 @@
     animation-name: slideInFromRight;
 }
 
+// --------------------------------
+// Responsive Design
+// --------------------------------
+
 @media (max-width: 1400px) {
     .portfolio_projects {
         flex-direction: column;
         justify-content: center;
         align-items: center;
         height: auto;
+        gap: 20px;
     }
 
     .portfolio_projects.row-reverse {
         flex-direction: column;
+    }
+
+    .projeckt_description {
+        width: 80%;
     }
 }
 
@@ -262,7 +399,7 @@
     }
 
     .projeckt_description {
-        width: 50%;
+        width: 80%;
 
         div {
             text-align: start;
@@ -287,16 +424,15 @@
     }
 
     .portfolio_projects {
-        img {
+        > img {
             width: 100%;
         }
     }
-
 }
 
 @media (max-width: 700px) {
     .portfolio_content_text {
-        margin: 30px 0 30px 0;
+        margin: 30px 0;
 
         h2 {
             font-size: 18px;
@@ -306,21 +442,23 @@
     .projeckt_description {
         width: 100%;
         height: auto;
-        visibility: initial;
-        transition: none;        
-    }    
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        animation: none !important;
+        transition: none;
+    }
 
     .portfolio_projects:hover .projeckt_description {
-        animation-name: none;
-        animation-duration: 0;
-        animation-timing-function: none;
-        animation-iteration-count: 0;            
+        animation: none;
     }
 
     .portfolio_projects {
-        img {            
+        > img {
             -webkit-filter: none;
             filter: none;
+            transform: none;
+            box-shadow: none;
         }
     }
 
@@ -335,7 +473,7 @@
 
 @media (max-width: 600px) {
     .portfolio_projects {
-        img {            
+        > img {
             margin: 0;
             height: 300px;
         }
@@ -344,7 +482,7 @@
 
 @media (max-width: 500px) {
     .portfolio_content_text {
-        margin: 20px 0 20px 0;
+        margin: 20px 0;
 
         h2 {
             font-size: 16px;
@@ -354,7 +492,7 @@
     .portfolio_projects {
         margin-bottom: 20px;
 
-        img {
+        > img {
             height: 250px;
         }
     }
@@ -364,10 +502,26 @@
     }
 }
 
-@media (max-width: 500px) {
+@media (max-width: 400px) {
     .portfolio_projects {
-        img {
+        > img {
             height: 200px;
         }
+    }
+}
+
+// --------------------------------
+// Reduzierte Animationen
+// --------------------------------
+
+@media (prefers-reduced-motion: reduce) {
+    .portfolio_projects,
+    .portfolio_projects *,
+    .portfolio h1,
+    .projekts_description,
+    .links_group a,
+    .links_group_backend a {
+        transition: none !important;
+        animation: none !important;
     }
 }
