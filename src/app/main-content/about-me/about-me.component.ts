@@ -15,15 +15,17 @@ export class AboutMeComponent {
     return this.languageService.getLanguage();
   }
 
-  aboutMeEn = `I am a fullstack developer and I build modern, user-friendly 
-  applications with great passion. My goal is to turn ideas into innovative 
-  and reliable solutions that create real value. I work on both frontend and 
-  backend, placing strong emphasis on clean code, creative thinking, 
-  and continuous development—both professionally and personally.`;
+  aboutMeEn = `I am a qualified IT specialist in application development and a 
+  passionate Fullstack Developer with a strong interest in modern web applications. 
+  My expertise includes frontend development with JavaScript, TypeScript, React, 
+  Angular and Vue.js, as well as backend development with Python, Django, PHP and Symfony. 
+  I enjoy building reliable, well-structured solutions and value clean code, 
+  teamwork and continuous learning..`;
 
-  aboutMeDe = `Ich bin Fullstack-Entwickler und entwickle mit großer Begeisterung moderne, 
-  benutzerfreundliche Anwendungen. Mein Ziel ist es, Ideen in innovative und zuverlässige 
-  Lösungen umzusetzen, die echten Mehrwert schaffen. Dabei arbeite ich sowohl im Frontend 
-  als auch im Backend und lege großen Wert auf sauberen Code, kreatives Denken und 
-  kontinuierliche Weiterentwicklung – sowohl fachlich als auch persönlich`;
+  aboutMeDe = `Ich bin ausgebildeter Fachinformatiker für Anwendungsentwicklung 
+  und Fullstack Developer mit Begeisterung für moderne Webanwendungen. Meine Schwerpunkte 
+  liegen in der Frontend-Entwicklung mit JavaScript, TypeScript, React, Angular und Vue.js 
+  sowie im Backend mit Python, Django, PHP und Symfony. Ich entwickle gerne durchdachte, 
+  zuverlässige Lösungen und lege großen Wert auf sauberen Code, 
+  Teamarbeit und kontinuierliche Weiterentwicklung`;
 }
