@@ -4,9 +4,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: 200px 100px 200px 100px;
+    margin: 200px 100px 0;
 }
-
 
 .references {
     max-width: 1440px;
@@ -16,20 +15,22 @@
     align-items: center;
     text-align: center;
 
-    >h1 {
+    > h1 {
         font-family: "Syne";
         font-weight: 800;
         font-size: clamp(24px, 6vw, 78px);
         line-height: clamp(24px, 6vw, 78px);
+        transition: color 0.35s ease, transform 0.35s ease;
 
         &:hover {
             color: #00bc8f;
+            transform: translateY(-5px);
         }
     }
 
-    >h2 {
+    > h2 {
         width: 700px;
-        margin: 51px 0 40px 0;
+        margin: 51px 0 40px;
         font-size: clamp(16px, 4vw, 24px);
     }
 }
@@ -42,13 +43,14 @@
 
     img {
         height: 20px;
-        margin: 34px 0 26px 0;
+        margin: 34px 0 26px;
+        transition: transform 0.35s ease, filter 0.35s ease;
     }
 
     h1 {
         font-size: clamp(16px, 6vw, 22px);
         line-height: 26.4px;
-
+        transition: color 0.35s ease;
     }
 
     span {
@@ -59,45 +61,58 @@
         padding: 0 20px;
         font-size: clamp(14px, 5vw, 18px);
         text-align: justify;
+        line-height: 1.6;
     }
 
-    >div {
+    > div {
         width: 397px;
         height: 344px;
         border: 4px solid black;
         overflow: hidden;
         word-wrap: break-word;
 
-        &:hover img {
-            filter: invert(58%) sepia(60%) saturate(3786%) hue-rotate(130deg) brightness(94%) contrast(104%)
-        }
+        transition:
+            border-color 0.35s ease,
+            transform 0.35s ease,
+            box-shadow 0.35s ease;
 
         &:hover {
-            border: 4px solid #00bc8f;
+            border-color: #00bc8f;
+            transform: translateY(-8px);
+            box-shadow: 5px 5px 0 black;
         }
 
+        &:hover img {
+            filter: invert(58%) sepia(60%) saturate(3786%) hue-rotate(130deg) brightness(94%) contrast(104%);
+            transform: scale(1.15) rotate(-5deg);
+        }
 
-
+        &:hover h1 {
+            color: #00bc8f;
+        }
     }
 }
 
+// --------------------------------
+// Responsive Design
+// --------------------------------
+
 @media (max-width: 1200px) {
     .references_content {
-        margin: 50px 0 ;
+        margin: 50px 0;
     }
 
     .references_assessment {
         flex-direction: column;
         align-items: center;
     }
-    
 }
 
 @media (max-width: 700px) {
     .references {
-        >h2 {
+        > h2 {
             width: 90%;
-            margin: 11px 0 30px 0;
+            margin: 11px 0 30px;
         }
     }
 
@@ -106,16 +121,28 @@
 
         img {
             height: 116px;
-           
         }
     }
 }
 
 @media (max-width: 500px) {
     .references_assessment {
-        >div {
+        > div {
             width: 80%;
             height: auto;
         }
+    }
+}
+
+// --------------------------------
+// Reduzierte Animationen
+// --------------------------------
+
+@media (prefers-reduced-motion: reduce) {
+    .references,
+    .references_assessment,
+    .references_assessment * {
+        transition: none !important;
+        animation: none !important;
     }
 }

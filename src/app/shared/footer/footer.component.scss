@@ -1,14 +1,21 @@
+
+@import "./../../../styles.scss";
+
+// --------------------------------
+// Footer Layout
+// --------------------------------
+
 .footer_content {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    padding-top: 100px;
 }
 
 .footer_background {
     background-image: url("./../../../assets/img/Rectangle 5 (1).png");
-    background-size: cover;    
+    background-size: cover;
+    background-position: center;
     position: relative;
     height: auto;
     max-width: 1440px;
@@ -24,11 +31,10 @@
     flex-direction: column;
     justify-content: space-between;
     position: relative;
-    // padding: 0 50px;
     max-width: 1440px;
     width: 100%;
 
-    >img {
+    > img {
         height: 78px;
         width: 426px;
         margin-top: 250px;
@@ -41,37 +47,237 @@
     margin-top: 250px;
 }
 
-.infos_about_me {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 40px;
-    padding-left: 100px;
-    padding-right: 100px;
+// --------------------------------
+// Kontaktformular
+// --------------------------------
 
-    img {
-        width: 30px;
-        height: 30px;
-        cursor: pointer;
-        transition: transform 0.3s ease;
+.contact_me_content {
+    height: 700px;
+    display: flex;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    padding-top: 60px;
+    position: relative;
+
+    h1 {
+        color: #00bc8f;
+        font-size: clamp(18px, 6vw, 32px);
+        transition: color 0.3s ease;
+
+        &:hover {
+            color: #FFFCF3;
+        }
+    }
+
+    h2 {
+        font-size: clamp(16px, 5vw, 22px);
+    }
+}
+
+// --------------------------------
+// Formularfelder
+// --------------------------------
+
+.form_content {
+    display: flex;
+    flex-direction: column;
+    text-align: start;
+    position: relative;
+
+    input,
+    textarea {
+        font-family: 'Overpass';
+        color: #FFFCF3;
+        background-color: black;
+        line-height: 19.2px;
+        border: 2px solid black;
+        border-bottom: 2px solid #BBBBBB;
+        box-sizing: border-box;
+        padding: 0 16px;
+        font-size: 16px;
+        width: 100%;
+        outline: none;
+
+        transition:
+            border 0.3s ease,
+            border-radius 0.3s ease,
+            box-shadow 0.3s ease;
+    }
+
+    input:hover,
+    textarea:hover,
+    input:focus,
+    textarea:focus {
+        border: 2px solid #00bc8f;
+        border-radius: 4px;
+        box-shadow: 0 0 8px rgba(0, 188, 143, 0.2);
+    }
+
+    input {
+        height: 50px;
+        outline: none;
+    }
+
+    input:-webkit-autofill {
+        background-color: black !important;
+        color: #FFFCF3 !important;
+        -webkit-text-fill-color: #FFFCF3 !important;
+        box-shadow: 0 0 0 1000px black inset !important;
+    }
+
+    textarea {
+        height: 200px;
+        padding-top: 10px;
     }
 
     span {
-        color: white;
-        font-size: 22px;
-    }
+        font-size: 14px;
 
-    div {
-        display: flex;
-        gap: 50px;
+        a {
+            font-weight: 400;
+            text-decoration: none;
+            color: #00bc8f;
+            cursor: pointer;
+            transition: color 0.3s ease;
+
+            &:hover {
+                font-weight: 700;
+                color: #FFFCF3;
+            }
+        }
     }
 }
 
-.flagge {
-    border: 1px #FFFCF3 solid;
-    border-radius: 50px;
-    object-fit: cover;
+.contact_me_input,
+.contact_me_textarea {
+    position: relative;
+
+    img {
+        width: 25px;
+        height: 25px;
+        position: absolute;
+        right: 10px;
+        top: 10px;
+    }
 }
+
+.contact_me_input input:focus,
+.contact_me_textarea textarea:focus {
+    background-color: black;
+}
+
+.contact_me_input input:valid,
+.contact_me_textarea textarea:valid {
+    background-color: black;
+}
+
+// --------------------------------
+// Checkbox
+// --------------------------------
+
+.custom-checkbox {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+}
+
+.custom-checkbox input[type="checkbox"] {
+    display: none;
+}
+
+.custom-checkbox .checkbox-indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid white;
+    display: inline-block;
+    position: relative;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.custom-checkbox:hover .checkbox-indicator {
+    border-color: #00bc8f;
+    transform: scale(1.1);
+}
+
+.custom-checkbox input[type="checkbox"]:checked + .checkbox-indicator::before {
+    content: "✔";
+    font-size: 18px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.check_box:hover .custom-checkbox::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    background-color: rgba(0, 188, 143, 0.2);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.check_box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 16px 0;
+    gap: 8px;
+}
+
+// --------------------------------
+// Send Button
+// --------------------------------
+
+.send_message {
+    padding: 20px 60px;
+    font-size: 23px;
+    line-height: 27.6px;
+    color: #BBBBBB;
+    border: 4px #BBBBBB solid;
+    background-color: black;
+    cursor: pointer;
+
+    transition:
+        color 0.3s ease,
+        border-color 0.3s ease,
+        background-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+
+    &:not(:disabled) {
+        color: #FFFCF3;
+        border-color: #FFFCF3;
+
+        &:hover {
+            background-color: #00bc8f;
+            border-color: #00bc8f;
+            color: black;
+            transform: translateY(-5px);
+            box-shadow: 4px 4px 0 #FFFCF3;
+        }
+
+        &:active {
+            transform: translateY(-1px);
+            box-shadow: 2px 2px 0 #FFFCF3;
+        }
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+    }
+}
+
+// --------------------------------
+// Success Message
+// --------------------------------
 
 .success-popup {
     width: 100vw;
@@ -126,42 +332,9 @@
     padding: 0 30px;
 }
 
-@keyframes moveUp {
-    0% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-15px);
-    }
-
-    100% {
-        transform: translateY(0);
-    }
-}
-
-.infos_about_me img:hover {
-    animation: moveUp 0.6s ease forwards;
-}
-
-.contact_me_content {
-    height: 700px;
-    display: flex;
-    justify-content: center;
-    color: white;
-    text-align: center;
-    padding-top: 60px;
-    position: relative;
-
-    h1 {
-        color: #00bc8f;
-        font-size: clamp(18px, 6vw, 32px);
-    }
-
-    h2 {
-        font-size: clamp(16px, 5vw, 22px);
-    }
-}
+// --------------------------------
+// Logo und Pfeil
+// --------------------------------
 
 .logo {
     position: absolute;
@@ -169,6 +342,11 @@
     left: 100px;
     height: 40px;
     width: 80px;
+    transition: transform 0.35s ease;
+
+    &:hover {
+        transform: translateY(-5px);
+    }
 }
 
 .arrow {
@@ -177,172 +355,61 @@
     bottom: 106px;
     right: 100px;
     cursor: pointer;
-    transition: transform 0.3s ease;
+    transition: transform 0.35s ease;
     transform-origin: bottom;
+
+    &:hover {
+        transform: scaleY(1.4) translateY(-5px);
+    }
 }
 
-.arrow:hover {
-    transform: scaleY(1.4);
-}
+// --------------------------------
+// Social Media und Footer Infos
+// --------------------------------
 
-.form_content {
+.infos_about_me {
     display: flex;
-    flex-direction: column;
-    text-align: start;
-    position: relative;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 40px;
+    padding-left: 100px;
+    padding-right: 100px;
 
-    input,
-    textarea {
-        font-family: 'Overpass';
-        color: #FFFCF3;
-        background-color: black;
-        line-height: 19.2px;
-        border: 2px solid black;
-        border-bottom: 2px solid #BBBBBB;
-        box-sizing: border-box;
-        padding: 0 16px;
-        font-size: 16px;
-        width: 100%;
-        outline: none;
-        transition: box-shadow 0.2s ease, border-radius 0.2s ease;
-    }
+    img {
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+        transition:
+            transform 0.35s ease,
+            filter 0.35s ease;
 
-    input:hover,
-    textarea:hover,
-    input:focus,
-    textarea:focus {
-        border: 2px solid #FFFCF3;
-        border-radius: 4px;
-    }
-
-    input:focus,
-    textarea:focus {
-        border: 1px solid #FFFCF3;
-        border-radius: 4px;
-    }
-
-
-    input {
-        height: 50px;
-        outline: none;
-    }
-
-    input:-webkit-autofill {
-        background-color: black !important;
-        color: #FFFCF3 !important;
-        -webkit-text-fill-color: #FFFCF3 !important;
-        box-shadow: 0 0 0px 1000px black inset !important;
-    }
-
-    textarea {
-        height: 200px;
-        padding-top: 10px;
+        &:hover {
+            transform: translateY(-8px) scale(1.15);
+            filter: invert(58%) sepia(60%) saturate(3786%) hue-rotate(130deg) brightness(94%) contrast(104%);
+        }
     }
 
     span {
-        font-size: 14px;
+        color: white;
+        font-size: 22px;
+        transition: color 0.3s ease;
+    }
 
-        a {
-            font-weight: 400px;
-            text-decoration: none;
-            color: #00bc8f;
-            cursor: pointer;
-
-            &:hover {
-                font-weight: 700;
-            }
-        }
+    div {
+        display: flex;
+        gap: 50px;
     }
 }
 
-.contact_me_input,
-.contact_me_textarea {
-    position: relative;
-
-    img {
-        width: 25px;
-        height: 25px;
-        position: absolute;
-        right: 10px;
-        top: 10px;
-    }
+.flagge {
+    border: 1px #FFFCF3 solid;
+    border-radius: 50px;
+    object-fit: cover;
 }
 
-.contact_me_input input:focus,
-.contact_me_textarea textarea:focus {
-    background-color: black;
-}
-
-.contact_me_input input:valid,
-.contact_me_textarea textarea:valid {
-    background-color: black;
-}
-
-.custom-checkbox {
-    display: inline-flex;
-    align-items: center;
-    position: relative;
-    cursor: pointer;
-}
-
-.custom-checkbox input[type="checkbox"] {
-    display: none;
-}
-
-.custom-checkbox .checkbox-indicator {
-    width: 20px;
-    height: 20px;
-    border: 2px solid white;
-    display: inline-block;
-    position: relative;
-    border-radius: 4px;
-    transition: all 0.3s ease;
-}
-
-.custom-checkbox input[type="checkbox"]:checked+.checkbox-indicator::before {
-    content: "✔";
-    font-size: 18px;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
-
-.check_box:hover .custom-checkbox::before,
-.privacy-link:hover~.custom-checkbox .checkbox-indicator::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 30px;
-    height: 30px;
-    background-color: rgba(0, 188, 143, 0.9);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.check_box {
-    display: flex;
-    align-items: start;
-    justify-content: center;
-    margin: 16px 0px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.send_message {
-    padding: 20px 60px;
-    font-size: 23px;
-    line-height: 27.6px;
-    color: #BBBBBB;
-    border: 4px #BBBBBB solid;
-    background-color: black;
-    cursor: pointer;
-}
-
+// --------------------------------
+// Legal Notice
+// --------------------------------
 
 .legal_notice {
     text-decoration: none;
@@ -351,6 +418,14 @@
     position: absolute;
     bottom: 10px;
     right: 155px;
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+
+    &:hover {
+        color: #00bc8f;
+        transform: translateY(-3px);
+    }
 }
 
 .message {
@@ -366,6 +441,10 @@
     font-weight: 400 !important;
     margin: 0 15px 40px 0;
 }
+
+// --------------------------------
+// Responsive Design
+// --------------------------------
 
 @media (max-width: 700px) {
     .contact_me_content {
@@ -388,7 +467,7 @@
 
     .legal_notice {
         text-align: center;
-        margin-top: 0px;
+        margin-top: 0;
         left: 50%;
         transform: translate(-50%, -50%);
     }
@@ -396,7 +475,7 @@
     .footer {
         align-items: center;
 
-        >img {
+        > img {
             width: 70%;
             margin: 150px 0 10px;
         }
@@ -407,7 +486,7 @@
     }
 
     .infos_about_me {
-        padding: 20px 0 80px 0;
+        padding: 20px 0 80px;
         width: 100%;
         gap: 10px;
     }
@@ -438,7 +517,7 @@
         font-size: 14px;
     }
 
-     .footer {
+    .footer {
         width: 100%;
         max-width: 100%;
         overflow-x: hidden;
@@ -459,5 +538,28 @@
 
     body {
         overflow-x: hidden;
+    }
+
+    .infos_about_me div {
+        gap: 25px;
+    }
+
+    .success_popup_message {
+        width: 75%;
+        height: auto;
+        min-height: 120px;
+    }
+}
+
+// --------------------------------
+// Reduzierte Animationen
+// --------------------------------
+
+@media (prefers-reduced-motion: reduce) {
+    .footer *,
+    .footer *::before,
+    .footer *::after {
+        transition: none !important;
+        animation: none !important;
     }
 }
