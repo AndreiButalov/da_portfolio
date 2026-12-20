@@ -46,6 +46,15 @@ h1 {
     margin: 0 auto;
 }
 
+app-root {
+    display: block;
+    max-width: 1440px;
+    margin: 0 auto;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    min-height: 100vh;
+}
+
 /* overpass-regular - latin */
 @font-face {
   font-display: swap;

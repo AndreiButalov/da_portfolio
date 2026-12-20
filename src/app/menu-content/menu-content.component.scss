@@ -10,7 +10,7 @@
 }
 
 .content {
-    padding-top: 94px;
+    padding-top:100px;
     width: 100%;
     max-width: 1440px;
     display: flex;
@@ -92,8 +92,27 @@
 
 .footer {
     width: 100%;
-    margin-top: auto;
-}
+
+    ::ng-deep .footer_background {
+        background-image: none !important;
+        background-color: #000;
+        max-width: 1440px;
+        width: 100%;
+        min-height: 120px;
+    }
+
+    ::ng-deep .footer_content {
+        padding-top: 0;
+    }
+
+    ::ng-deep .contact_me_content,
+    ::ng-deep .say_hi,
+    ::ng-deep .arrow_up,
+    ::ng-deep .arrow,
+    ::ng-deep .logo {
+        display: none !important;
+    }
+}   
 
 @media (max-width: 700px) {
     .content {
