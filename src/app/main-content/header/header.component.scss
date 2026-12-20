@@ -1,13 +1,12 @@
 @import "./../../../styles.scss";
 
 .header {
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    width: auto;
-    padding: 0 100px;
+    width: 100%;
 }
 
 h1 {
@@ -24,7 +23,6 @@ h1 {
     align-items: center;
     background-color: #FFFCF3;
     z-index: 5;
-    max-width: 1440px;
     width: 100%;
     padding-bottom: 30px;
 }
@@ -37,14 +35,13 @@ h1 {
     gap: 24px;
     background-color: #FFFCF3;
     z-index: 5;
-    max-width: 1440px;
     width: 100%;
 
-    >img {
+    > img {
         width: 50%;
     }
 
-    >span {
+    > span {
         color: #00BC8F;
         font-weight: 700;
         font-size: clamp(13px, 3vw, 48px);
@@ -54,11 +51,10 @@ h1 {
 
 .white_div {
     height: 180px;
-    max-width: 1440px;
-    width: 100%; 
-    display: flex; 
-    justify-content: end;  
-    
+    width: 100%;
+    display: flex;
+    justify-content: end;
+
     div {
         background-color: #FFFCF3;
         height: 100%;
@@ -70,13 +66,12 @@ h1 {
 .scroll_down {
     display: flex;
     width: 100%;
-    max-width: 1440px;
     justify-content: space-between;
     align-items: end;
     font-size: clamp(10px, 5vw, 20px);
     margin-top: 30px;
 
-    >a {
+    > a {
         width: 22px;
         display: inline-block;
         transform: rotate(270deg);
@@ -84,10 +79,9 @@ h1 {
         color: black;
     }
 
-    >div {
+    > div {
         display: flex;
         flex-direction: column;
-
     }
 }
 
@@ -103,64 +97,26 @@ h1 {
 
 .scroll-down-link {
     margin-bottom: 40px;
-    -webkit-animation: fade_move_down 1.25s ease-in-out infinite;
-    -moz-animation: fade_move_down 1.25s ease-in-out infinite;
     animation: fade_move_down 1.25s ease-in-out infinite;
+}
 
-    @-webkit-keyframes fade_move_down {
-        0% {
-            -webkit-transform: translate(0, -90px);
-        }
-
-        25% {
-            -webkit-transform: translate(0, -90px);
-        }
-
-        50% {
-            opacity: 1;
-        }
-
-        100% {
-            -webkit-transform: translate(0, 90px);
-        }
+@keyframes fade_move_down {
+    0% {
+        transform: translate(0, -90px);
     }
 
-    @-moz-keyframes fade_move_down {
-        0% {
-            -moz-transform: translate(0, -90px);
-        }
-
-        50% {
-            opacity: 1;
-        }
-
-        100% {
-            -moz-transform: translate(0, 90px);
-        }
+    50% {
+        opacity: 1;
     }
 
-    @keyframes fade_move_down {
-        0% {
-            transform: translate(0, -90px);
-        }
-
-        50% {
-            opacity: 1;
-        }
-
-        100% {
-            transform: translate(0, 90px);
-            opacity: 0;
-        }
-    } 
+    100% {
+        transform: translate(0, 90px);
+        opacity: 0;
+    }
 }
 
 @media (max-width: 700px) {
-    .header {
-        padding: 0 30px;
-    }
-
     .scroll-down-link {
         margin-bottom: 60px;
-    } 
+    }
 }

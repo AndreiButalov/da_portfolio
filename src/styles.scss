@@ -36,6 +36,15 @@ h1 {
   }
 }
 
+* {
+    box-sizing: border-box;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+}
 
 /* overpass-regular - latin */
 @font-face {

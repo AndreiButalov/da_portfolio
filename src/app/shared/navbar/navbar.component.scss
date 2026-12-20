@@ -1,22 +1,22 @@
 @import './../../../styles.scss';
 
 .navbar {
-    max-width: 1920px;
     width: 100%;
     background-color: #FFFCF3;
     position: fixed;
     display: flex;
     justify-content: center;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    top: 45px;
+    left: 0;
+    top: 0;
     z-index: 999;
 }
 
 .navbar_content {
-    padding: 0 100px;
     width: 100%;
     max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 100px;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -48,7 +48,6 @@
     .bar2 {
         display: flex;
         justify-content: space-between;
-
 
         .bar2-left,
         .bar2-right {
