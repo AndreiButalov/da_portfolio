@@ -1,5 +1,9 @@
 @import "./../../../styles.scss";
 
+// --------------------------------
+// Header
+// --------------------------------
+
 .header {
     min-height: 100vh;
     display: flex;
@@ -7,14 +11,13 @@
     justify-content: center;
     align-items: center;
     width: 100%;
+    overflow: hidden;
+    position: relative;
 }
 
-h1 {
-    font-family: 'Syne';
-    font-weight: 800;
-    font-size: clamp(22px, 9vw, 128px);
-    line-height: clamp(22px, 9vw, 128px);
-}
+// --------------------------------
+// Title
+// --------------------------------
 
 .title {
     margin-top: 114px;
@@ -25,7 +28,42 @@ h1 {
     z-index: 5;
     width: 100%;
     padding-bottom: 30px;
+
+    h1 {
+        font-family: 'Syne';
+        font-weight: 800;
+        font-size: clamp(22px, 9vw, 128px);
+        line-height: clamp(22px, 9vw, 128px);
+        margin: 0;
+        cursor: default;
+
+        opacity: 0;
+        animation: titleReveal 0.9s ease forwards;
+
+        transition:
+            color 0.3s ease,
+            letter-spacing 0.4s ease,
+            transform 0.4s ease;
+
+        &:nth-child(1) {
+            animation-delay: 0.15s;
+        }
+
+        &:nth-child(2) {
+            animation-delay: 0.35s;
+        }
+
+        &:hover {
+            color: #00BC8F;
+            letter-spacing: 3px;
+            transform: translateY(-5px);
+        }
+    }
 }
+
+// --------------------------------
+// Name
+// --------------------------------
 
 .title_name {
     margin-top: 20px;
@@ -37,8 +75,17 @@ h1 {
     z-index: 5;
     width: 100%;
 
+    opacity: 0;
+    animation: nameReveal 0.9s ease forwards;
+    animation-delay: 0.7s;
+
     > img {
         width: 50%;
+        transition: transform 0.5s ease;
+
+        &:hover {
+            transform: translateX(12px) scale(1.02);
+        }
     }
 
     > span {
@@ -46,8 +93,20 @@ h1 {
         font-weight: 700;
         font-size: clamp(13px, 3vw, 48px);
         line-height: clamp(13px, 3vw, 48px);
+        transition:
+            color 0.3s ease,
+            letter-spacing 0.3s ease;
+
+        &:hover {
+            color: black;
+            letter-spacing: 2px;
+        }
     }
 }
+
+// --------------------------------
+// White Div
+// --------------------------------
 
 .white_div {
     height: 180px;
@@ -62,6 +121,10 @@ h1 {
         z-index: 900;
     }
 }
+
+// --------------------------------
+// Scroll Down
+// --------------------------------
 
 .scroll_down {
     display: flex;
@@ -97,26 +160,100 @@ h1 {
 
 .scroll-down-link {
     margin-bottom: 40px;
-    animation: fade_move_down 1.25s ease-in-out infinite;
+    animation: arrowMove 1.8s ease-in-out infinite;
 }
 
-@keyframes fade_move_down {
+// --------------------------------
+// Animations
+// --------------------------------
+
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes nameReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes arrowMove {
     0% {
-        transform: translate(0, -90px);
+        transform: translateY(-8px);
+        opacity: 0.4;
     }
 
     50% {
+        transform: translateY(12px);
         opacity: 1;
     }
 
     100% {
-        transform: translate(0, 90px);
-        opacity: 0;
+        transform: translateY(-8px);
+        opacity: 0.4;
     }
 }
+
+// --------------------------------
+// Responsive
+// --------------------------------
 
 @media (max-width: 700px) {
     .scroll-down-link {
         margin-bottom: 60px;
+    }
+
+    .title {
+        margin-top: 80px;
+    }
+
+    .title_name {
+        gap: 12px;
+    }
+
+    .title_name > img {
+        width: 45%;
+    }
+
+    .title h1:hover {
+        letter-spacing: 0;
+        transform: none;
+    }
+}
+
+// --------------------------------
+// Reduced Motion
+// --------------------------------
+
+@media (prefers-reduced-motion: reduce) {
+    .title h1,
+    .title_name,
+    .scroll-down-link {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+
+    .title h1,
+    .title_name > img,
+    .title_name > span {
+        transition: none !important;
     }
 }
