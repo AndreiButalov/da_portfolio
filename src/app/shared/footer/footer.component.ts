@@ -1,3 +1,4 @@
+
 import { Component, inject, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
@@ -21,6 +22,8 @@ export class FooterComponent {
 
   flagSrc: string = 'assets/img/pngwing.com.png';
 
+  http = inject(HttpClient);
+
   constructor(private languageService: LanguageService) {
     this.setFlagImage();
   }
@@ -40,30 +43,17 @@ export class FooterComponent {
       : 'assets/img/englisch.png';
   }
 
-  http = inject(HttpClient);
-
   contactData = {
     name: '',
     email: '',
     message: '',
-  }
+  };
 
   mailTest = false;
 
   acceptPrivacyPolicy: boolean = false;
   showPrivacyError: boolean = false;
   showSuccessMessage: boolean = false;
-
-  post = {
-    endPoint: 'https://andrei-butalov.de/angular-projects/da_portfolio/sendMail.php',
-    body: (payload: any) => JSON.stringify(payload),
-    options: {
-      headers: {
-        'Content-Type': 'text/plain',
-        responseType: 'text',
-      },
-    },
-  };
 
   onSubmit(ngForm: NgForm) {
     if (!this.acceptPrivacyPolicy) {
@@ -74,29 +64,49 @@ export class FooterComponent {
     }
 
     if (ngForm.submitted && ngForm.form.valid) {
+
       if (!this.mailTest) {
-        this.http.post(this.post.endPoint, this.post.body(this.contactData))
-          .subscribe({
-            next: (response) => {
+
+        const formData = new FormData();
+
+        formData.append('name', this.contactData.name);
+        formData.append('email', this.contactData.email);
+        formData.append('message', this.contactData.message);
+
+        this.http.post<{ success: boolean; message: string }>(
+          '/send_mail.php',
+          formData
+        ).subscribe({
+          next: (response) => {
+
+            if (response.success) {
               this.displaySuccessMessage();
+
               ngForm.resetForm();
               this.acceptPrivacyPolicy = false;
-            },
-            error: (error) => {
-              console.error('Error sending mail:', error);
-            },
-          });
+            }
+
+          },
+          error: (error) => {
+            console.error('Error sending mail:', error);
+          }
+        });
+
       } else {
-        console.log('Mail test enabled - Simulated form submission:', this.contactData);
+        console.log(
+          'Mail test enabled - Simulated form submission:',
+          this.contactData
+        );
+
         ngForm.resetForm();
         this.acceptPrivacyPolicy = false;
       }
     }
   }
 
-
   displaySuccessMessage() {
     this.showSuccessMessage = true;
+
     setTimeout(() => {
       this.showSuccessMessage = false;
     }, 3000);
