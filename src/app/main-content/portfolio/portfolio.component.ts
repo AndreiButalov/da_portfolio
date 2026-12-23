@@ -106,6 +106,38 @@ export class PortfolioComponent {
         Aufgaben planen, organisieren und kommentieren können. Das Backend basiert auf Django und Django REST Framework.`
       },  
   ]
+  projektsPortfolioFullstack = [
+    {
+      name: 'Task Manager',
+      image: 'assets/img/task-manager.png',
+      index: '01/02',
+      language: 'Vue.js | Symfony | PHP | PostgreSQL | Docker',
+      link: 'https://github.com/AndreiButalov/task-manager',
+      tryLink: 'https://andreibutalov.de/projects/task-manager',
+      description: `Task Manager is a modern, full-stack application that allows users to create boards, 
+      organize tasks into columns, manage team members, and track their progress. The frontend is built 
+      with Vue.js, while the backend uses Symfony and PostgreSQL.`,
+      descriptionDe: `Task Manager ist eine moderne Full-Stack-Anwendung, mit der Benutzer Boards erstellen, 
+      Aufgaben in Spalten organisieren, Teammitglieder verwalten und den Fortschritt verfolgen können. 
+      Das Frontend basiert auf Vue.js, während das Backend mit Symfony und PostgreSQL entwickelt wurde.`
+    },
+    {
+    name: 'Notizblock',
+    image: 'assets/img/notizblock.png',
+    index: '02/02',
+    language: 'Vue.js | Symfony | PHP | MySQL | Docker',
+    link: 'https://github.com/AndreiButalov/notizblock_php',
+    tryLink: 'https://andreibutalov.de/projects/notizblock',
+    description: `Notizblock is a modern, full-stack application that allows users to create, 
+    edit, and delete personal notes. It provides a simple and intuitive interface for 
+    organizing thoughts, ideas, and important information. The frontend is built with 
+    Vue.js, while the backend uses Symfony and PHP.`,
+    descriptionDe: `Notizblock ist eine moderne Full-Stack-Anwendung, mit der Benutzer persönliche 
+    Notizen erstellen, bearbeiten und löschen können. Sie bietet eine einfache und intuitive 
+    Benutzeroberfläche, um Gedanken, Ideen und wichtige Informationen zu organisieren. 
+    Das Frontend basiert auf Vue.js, während das Backend mit Symfony und PHP entwickelt wurde.`
+},
+  ]
   
 }
 
